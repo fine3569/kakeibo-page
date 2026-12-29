@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>家計簿</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="index.js" defer></script>
+</head>
+
+<body>
+  <header>
+    <h1>家計簿</h1>
+  </header>
+
+  <main>
+    <section aria-labelledby="entry-heading">
+      <h2 id="entry-heading">支出・収入を登録</h2>
+      <form id="entry-form">
+        <p>
+          <label for="entry-date">日付</label>
+          <input type="date" id="entry-date" name="date" required>
+        </p>
+        <p>
+          <label for="entry-description">品目</label>
+          <input type="text" id="entry-description" name="description" required>
+        </p>
+        <p>
+          <label for="entry-type">区分</label>
+          <select id="entry-type" name="type" required>
+            <option value="expense">支出</option>
+            <option value="income">収入</option>
+          </select>
+        </p>
+        <p>
+          <label for="entry-amount">金額（円）</label>
+          <input type="number" id="entry-amount" name="amount" min="1" step="1" required>
+        </p>
+        <button type="submit">追加</button>
+      </form>
+      <p id="app-message" role="status" aria-live="polite"></p>
+    </section>
+
+    <section aria-labelledby="list-heading">
+      <h2 id="list-heading">登録したデータ</h2>
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">日付</th>
+            <th scope="col">内容</th>
+            <th scope="col">種類</th>
+            <th scope="col">金額</th>
+          </tr>
+        </thead>
+        <tbody id="entry-list">
+          <tr>
+            <td colspan="4">データはまだ登録されていません。</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section aria-labelledby="total-heading">
+      <h2 id="total-heading">合計金額</h2>
+      <p id="total-amount" aria-label="収入合計から支出合計を引いた金額">0円</p>
+    </section>
+  </main>
+</body>
+
+</html>
